@@ -1,4 +1,4 @@
-# Creating a Regionalized Cluster
+
 ## Using the ROSA CLI
 1. Update your rosa CLI to at least v1.2.41
 2. Run this command to log in `rosa login --use-auth-code --rh-region=ap-southeast-1`
