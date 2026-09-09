@@ -21,7 +21,7 @@ Wizard flows are not isolated screens. When you test a wizard — or any new fea
 - **Sequential journey** — Steps build on earlier choices. A change on one screen can change what appears, what is valid, or what is enabled on a later screen.
 - **Shared building blocks** — Many fields and sections are reused across OSD and ROSA. A change in a shared area can regress multiple products at once.
 - **Conditional behaviour** — Visibility, validation, and navigation often depend on earlier selections (cloud provider, control plane type, region, networking mode, and so on).
-- **Async gating** — Next may stay disabled while credentials are verified, roles or VPCs are loaded, billing status is resolved, or **quota is checked**. Tests must account for loading and failure states, not only the happy path.
+- **Async gating** — Next may stay disabled while credentials are verified, roles or VPCs are loaded, billing status is resolved, or quota is checked. Tests must account for loading and failure states, not only the happy path.
 - **Review as a dependent** — New or changed fields should be checked on the input step **and** on the review summary before submission.
 - **Downstream lifecycle** — Most wizard settings also matter after creation (machine pools, channels, networking). A wizard change may affect cluster details or Day 2 flows even if the wizard itself still works.
 
