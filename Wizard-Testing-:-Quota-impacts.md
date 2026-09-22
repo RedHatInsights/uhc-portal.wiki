@@ -2,7 +2,7 @@
 
 ## Objective
 
-Test quota and billing in the create-cluster wizards without mixing up different limits (subscription, billing account, node count, CCS path).
+This document shows how quota changes each section of the create-cluster wizards.
 
 Red Hat assigns quota to the organization . OpenShift Cluster Manager does not create or change those numbers. It only **reads** remaining quota for the logged-in org and uses it to show, hide, or disable choices.
 
