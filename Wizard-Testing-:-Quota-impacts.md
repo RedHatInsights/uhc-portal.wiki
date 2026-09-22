@@ -56,7 +56,7 @@ Control plane → Accounts and roles → Details → Machine pool
 | Control plane | Hosted tile disabled (enable HCP in AWS — not Contact sales). Classic always selectable here |
 | Accounts and roles | Billing account **list** (linked AWS accounts and contracts), not how many clusters remain |
 | Details | Classic Single / Multi-zone (cluster quota per AZ, not node quota). Hosted has no AZ radios |
-| Machine pool | Instance types and node count (same idea as OSD CCS) |
+| Machine pool | Classic: same as OSD CCS. Hosted: listing same as CCS (needs 2 workers). Autoscale off: Compute node count (per machine pool). Autoscale on: Maximum nodes per machine pool is 90 / 500, not OSD 180 / 249 |
 
 ---
 
