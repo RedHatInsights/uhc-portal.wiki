@@ -4,7 +4,7 @@
 
 This document shows how quota changes each section of the create-cluster wizards.
 
-Red Hat assigns quota to the organization . OpenShift Cluster Manager does not create or change those numbers. It only **reads** remaining quota for the logged-in org and uses it to show, hide, or disable choices.
+In OCM UI, quota is how much the logged-in organization can still create (clusters, nodes, storage). The UI does not assign or change those numbers. It only **reads** remaining quota and uses it to show, hide, or disable choices.
 
 ---
 
