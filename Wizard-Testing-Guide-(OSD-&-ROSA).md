@@ -197,10 +197,6 @@ Footer logic decides when Next is enabled. Dependents include:
 
 After footer changes, run **validation and at least one creation path** per affected product.
 
-### Product parity
-
-OSD and ROSA often wrap the same shared fields in separate screens. A fix or regression in one product’s details screen may need a **parity check** on the other even if you only changed one file.
-
 ### Downstream outside the wizard
 
 | Wizard area | Possible dependents outside wizard |
