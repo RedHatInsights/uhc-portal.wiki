@@ -133,15 +133,3 @@ With autoscale **on**, **Compute node count** is replaced by **Minimum nodes** a
 - Classic: **180**, or **249** from **4.14.14**
 - Hosted: **90**, or **500** from **4.14.28** / **4.15.15** / **4.16+**
 
-
-### What you should see
-
-| Org leftover | Expected on Machine pool |
-| --- | --- |
-| Cluster yes, nodes only for one instance type | Only that type (and siblings in the same family). **Compute node count** how high you can go matches remaining |
-| Cluster yes, **1** node, single-zone CCS | No types (needs **2**) |
-| Cluster yes, **2** nodes, multi-zone CCS | No types (needs **3**) |
-| **0** cluster, plenty of nodes | No types on CCS/ROSA |
-| On-Demand, tiny node quota | All types; **Compute node count** not from org quota |
-| Autoscale **on**, tiny node quota | **Maximum nodes** still 180/249 or 90/500 |
-
