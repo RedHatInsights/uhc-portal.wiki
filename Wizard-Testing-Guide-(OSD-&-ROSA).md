@@ -193,7 +193,6 @@ Changes here commonly affect **both OSD and ROSA** and multiple wizard steps:
 Footer logic decides when Next is enabled. Dependents include:
 
 - Every step that calls async APIs before advance (credential check, role list, VPC load)
-- Confirmation dialogs (e.g. billing on Hosted ROSA)
 - Silent failures where the wizard appears valid but does not advance
 
 After footer changes, run **validation and at least one creation path** per affected product.
