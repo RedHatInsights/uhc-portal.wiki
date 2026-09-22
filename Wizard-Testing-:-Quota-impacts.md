@@ -10,7 +10,7 @@ Red Hat assigns quota to the organization . OpenShift Cluster Manager does not c
 
 ## Four kinds of limit
 
-Create-cluster wizards use four separate limits. Mixing them up makes the wrong control look like a bug.
+Create-cluster wizards use four separate limits.
 
 **1. Org entitlements** — Red Hat subscription for the product (trial, Annual, Hosted, extra storage).
 
