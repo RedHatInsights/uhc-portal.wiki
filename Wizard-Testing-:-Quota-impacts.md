@@ -26,8 +26,6 @@ After **Machine pool**, later steps (Networking, updates, Review) do not re-chec
 
 ## Quota-impacted areas in the wizard
 
-If the wrong control fails, the problem is probably a different kind of limit (subscription vs billing account vs node count vs CCS path).
-
 ### Create cluster page (`/openshift/create`)
 
 | UI | What happens |
