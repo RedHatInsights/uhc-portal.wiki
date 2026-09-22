@@ -10,17 +10,17 @@ Red Hat assigns quota to the organization . OpenShift Cluster Manager does not c
 
 ## Four kinds of limit
 
-The wizard can look “broken” for four different reasons. They are not the same thing.
+Create-cluster wizards use four separate limits. Mixing them up makes the wrong control look like a bug.
 
-**1. Org entitlements** — Did Red Hat subscribe this org to the product (trial, Annual, Hosted, extra storage)?
+**1. Org entitlements** — Red Hat subscription for the product (trial, Annual, Hosted, extra storage).
 
-**2. CCS / BYOC** — Do they use their own cloud account or Red Hat’s, and on AWS or GCP?
+**2. CCS / BYOC** — Customer cloud account vs Red Hat’s, on AWS or GCP.
 
-**3. Marketplace billing** — Which linked AWS account pays the ROSA bill?
+**3. Marketplace billing** — Linked AWS account that pays the ROSA bill.
 
-**4. Compute / node limits** — How many worker nodes can they run?
+**4. Compute / node limits** — How many worker nodes the org can run.
 
-After **Machine pool**, later steps (Networking, updates, Review) do not re-check these.
+Where each one shows up in OSD vs ROSA is in the next section. After **Machine pool**, later steps (Networking, updates, Review) do not re-check these.
 
 ---
 
