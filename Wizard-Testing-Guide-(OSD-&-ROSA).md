@@ -215,4 +215,4 @@ When scoping regression, ask: **who else reads or displays this value after crea
 2. List **downstream steps** in the same wizard (review, later conditional steps).
 3. List **other product variants** using the same shared piece.
 4. List **post-create** surfaces that use the same setting.
-5. Run targeted validation for each affected variant; add creation only when submission or API integration changed.
+5. Run targeted validation for each affected variant
