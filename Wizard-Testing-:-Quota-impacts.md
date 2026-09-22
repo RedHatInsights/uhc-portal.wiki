@@ -43,7 +43,7 @@ Billing model → Cloud provider → Details → Machine pool
 | Billing model | Trial **hidden**. Annual **disabled**. On-Demand always on. CCS / Red Hat account **disabled** with their own messages. Wizard defaults to what is still allowed |
 | Cloud provider | AWS / GCP tiles disabled (On-Demand **hides** AWS and does not lock Next for missing GCP quota) |
 | Details | Single / Multi-zone disabled. If only multi-zone has quota, it is auto-selected. Storage and load balancers only on **Red Hat cloud account** |
-| Machine pool | Which instance types appear; node count max (autoscale **off**). Autoscale **on** is mostly a version cap |
+| Machine pool | **Both.** Instance types are filtered by quota (not only node count). **CCS:** a size appears only if **cluster quota** is left **and** **node quota** for that size covers the minimum workers (2 single-zone / 3 multi-zone). **Red Hat cloud account:** a size appears if **cluster quota for that size** is left (node quota is not used to list types). **On-Demand:** all sizes. Node count max (autoscale **off**) uses **node quota** for the selected size. Autoscale **on** is a version cap, not node quota. |
 
 **On-Demand exception**: CCS stays enabled even if marketplace CCS quota is zero.
 
