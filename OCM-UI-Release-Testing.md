@@ -110,43 +110,16 @@ Setup and tag meanings:
 
 `@rosa` is also present on many `@rosa-hosted` specs. The ROSA Classic chunk excludes `@rosa-hosted` so those specs run only in the hosted chunk. Specs tagged both `@smoke` and `@day1` run in smoke and again in the product chunk. That overlap is expected.
 
-From the repository root, against staging:
+From the repository root, against staging. This is the ROSA Classic chunk. Repeat it for `@osd`, then for `@rosa-hosted`. For hosted, drop `--grep-invert`. Add `--list` before `--grep` when you only want to see which specs match.
 
 ```bash
-# Set VERSION to the wizard label for the RC under test.
 # Example for a 4.23 cycle: VERSION='4.23.0-rc.2 (candidate)'
-
-# Confirm which specs will run
-VERSION='<rc-label>' npm run playwright-headless -- --list --grep @smoke
-
-# Day 1 and Day 2, one product at a time
-VERSION='<rc-label>' npm run playwright-headless -- --list --grep '(?=.*@day1)(?=.*@rosa)' --grep-invert @rosa-hosted
-VERSION='<rc-label>' npm run playwright-headless -- --list --grep '(?=.*@day2)(?=.*@rosa)' --grep-invert @rosa-hosted
-VERSION='<rc-label>' npm run playwright-headless -- --list --grep '(?=.*@day1)(?=.*@osd)'
-VERSION='<rc-label>' npm run playwright-headless -- --list --grep '(?=.*@day2)(?=.*@osd)'
-VERSION='<rc-label>' npm run playwright-headless -- --list --grep '(?=.*@day1)(?=.*@rosa-hosted)'
-VERSION='<rc-label>' npm run playwright-headless -- --list --grep '(?=.*@day2)(?=.*@rosa-hosted)'
-
-# 1. Smoke
 VERSION='<rc-label>' npm run playwright-headless -- --grep @smoke
-
-# 2. ROSA Classic — Day 1, then Day 2
 VERSION='<rc-label>' npm run playwright-headless -- --grep '(?=.*@day1)(?=.*@rosa)' --grep-invert @rosa-hosted
 VERSION='<rc-label>' npm run playwright-headless -- --grep '(?=.*@day2)(?=.*@rosa)' --grep-invert @rosa-hosted
-
-# 3. OSD — Day 1, then Day 2
-VERSION='<rc-label>' npm run playwright-headless -- --grep '(?=.*@day1)(?=.*@osd)'
-VERSION='<rc-label>' npm run playwright-headless -- --grep '(?=.*@day2)(?=.*@osd)'
-
-# 4. ROSA Hosted — Day 1, then Day 2
-VERSION='<rc-label>' npm run playwright-headless -- --grep '(?=.*@day1)(?=.*@rosa-hosted)'
-VERSION='<rc-label>' npm run playwright-headless -- --grep '(?=.*@day2)(?=.*@rosa-hosted)'
-
-# Open the HTML report
-npm run playwright-report
 ```
 
-Replace `<rc-label>` with the label copied from the wizard. For a 4.23 cycle that label might be `4.23.0-rc.2 (candidate)`.
+Replace `<rc-label>` with the label copied from the wizard. For a 4.23 cycle that label might be `4.23.0-rc.2 (candidate)`. Open the report with `npm run playwright-report`.
 
 `BASE_URL` in `playwright.env.json` should be staging unless the workgroup names a different environment:
 
