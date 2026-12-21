@@ -101,13 +101,14 @@ Setup and tag meanings:
 - [Playwright README](https://github.com/RedHatInsights/uhc-portal/blob/main/playwright/README.md)
 - [Playwright E2E test automation guidelines](https://github.com/RedHatInsights/uhc-portal/blob/main/docs/Playwright-e2e-test-automation-guidelines.md)
 
-`@day2` specs use clusters created by `@day1`. Run the tiers in this order, and wait for each command to finish before starting the next:
+`@day2` specs use clusters created by `@day1`. Run `@smoke` first. Then run `@day1` and `@day2` as smaller product chunks, and wait for each command to finish before starting the next. For each product, finish `@day1` before `@day2`.
 
 1. `@smoke` — critical Day 0 and Day 1 paths
-2. `@day1` — cluster creation and initial setup
-3. `@day2` — post-creation management (machine pools, networking, identity providers, upgrades, and related flows)
+2. `@day1`, then `@day2`, for `@rosa` (ROSA Classic)
+3. `@day1`, then `@day2`, for `@osd`
+4. `@day1`, then `@day2`, for `@rosa-hosted`
 
-Specs tagged both `@smoke` and `@day1` run in both of the first two passes. That overlap is expected.
+`@rosa` is also present on many `@rosa-hosted` specs. The ROSA Classic chunk excludes `@rosa-hosted` so those specs run only in the hosted chunk. Specs tagged both `@smoke` and `@day1` run in smoke and again in the product chunk. That overlap is expected.
 
 From the repository root, against staging:
 
@@ -115,17 +116,31 @@ From the repository root, against staging:
 # Set VERSION to the wizard label for the RC under test.
 # Example for a 4.23 cycle: VERSION='4.23.0-rc.2 (candidate)'
 
-# Confirm which specs will run, and that ROSA Hosted, ROSA Classic, and OSD (AWS and GCP) are present
+# Confirm which specs will run
 VERSION='<rc-label>' npm run playwright-headless -- --list --grep @smoke
-VERSION='<rc-label>' npm run playwright-headless -- --list --grep @day1
-VERSION='<rc-label>' npm run playwright-headless -- --list --grep @day2
+
+# Day 1 and Day 2, one product at a time
+VERSION='<rc-label>' npm run playwright-headless -- --list --grep '(?=.*@day1)(?=.*@rosa)' --grep-invert @rosa-hosted
+VERSION='<rc-label>' npm run playwright-headless -- --list --grep '(?=.*@day2)(?=.*@rosa)' --grep-invert @rosa-hosted
+VERSION='<rc-label>' npm run playwright-headless -- --list --grep '(?=.*@day1)(?=.*@osd)'
+VERSION='<rc-label>' npm run playwright-headless -- --list --grep '(?=.*@day2)(?=.*@osd)'
+VERSION='<rc-label>' npm run playwright-headless -- --list --grep '(?=.*@day1)(?=.*@rosa-hosted)'
+VERSION='<rc-label>' npm run playwright-headless -- --list --grep '(?=.*@day2)(?=.*@rosa-hosted)'
 
 # 1. Smoke
 VERSION='<rc-label>' npm run playwright-headless -- --grep @smoke
 
-# 2. Day 1, then Day 2
-VERSION='<rc-label>' npm run playwright-headless -- --grep @day1
-VERSION='<rc-label>' npm run playwright-headless -- --grep @day2
+# 2. ROSA Classic — Day 1, then Day 2
+VERSION='<rc-label>' npm run playwright-headless -- --grep '(?=.*@day1)(?=.*@rosa)' --grep-invert @rosa-hosted
+VERSION='<rc-label>' npm run playwright-headless -- --grep '(?=.*@day2)(?=.*@rosa)' --grep-invert @rosa-hosted
+
+# 3. OSD — Day 1, then Day 2
+VERSION='<rc-label>' npm run playwright-headless -- --grep '(?=.*@day1)(?=.*@osd)'
+VERSION='<rc-label>' npm run playwright-headless -- --grep '(?=.*@day2)(?=.*@osd)'
+
+# 4. ROSA Hosted — Day 1, then Day 2
+VERSION='<rc-label>' npm run playwright-headless -- --grep '(?=.*@day1)(?=.*@rosa-hosted)'
+VERSION='<rc-label>' npm run playwright-headless -- --grep '(?=.*@day2)(?=.*@rosa-hosted)'
 
 # Open the HTML report
 npm run playwright-report
