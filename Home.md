@@ -22,7 +22,7 @@
 
 ### Release testing
 
-- [OCM UI release testing](OCM-UI-Release-Testing)
+- [OCM UI Testing against OCP releases](https://github.com/RedHatInsights/uhc-portal/wiki/OCM-UI-Testing-Against-OCP-Releases)
 
 ### Defects
 
