@@ -1,4 +1,4 @@
-# OCM UI Release Testing
+# OCM UI Testing Against OCP Releases
 
 Release-testing procedure for OpenShift Cluster Manager UI. Use it when a new OpenShift Container Platform (OCP) release — a **major** or a **minor** — is approaching general availability and OCM UI must be validated against that release’s release candidate (RC).
 
