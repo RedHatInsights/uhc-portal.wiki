@@ -20,6 +20,10 @@
 
 - [Unit test best practices](https://github.com/RedHatInsights/uhc-portal/blob/master/docs/unit-testing.md)
 
+### Release testing
+
+- [OCM UI release testing](OCM-UI-Release-Testing)
+
 ### Defects
 
 - [List of bugs to be scrubbed](https://docs.google.com/spreadsheets/d/1a4eEQCipV4hSJrfgfS643eGXBKn72WepQI39b3irgdE/edit#gid=1793445064)
