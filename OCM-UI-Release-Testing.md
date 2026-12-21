@@ -31,10 +31,7 @@ A feature that is in scope for the release is covered either by a Polarion case,
 
 ## Version rules
 
-Confirm the latest RC **immediately before** test execution. Check both of these on staging (`console.dev.redhat.com`):
-
-- The cluster install wizard version list, under the **Candidate** group
-- The OpenShift releases page: `https://console.dev.redhat.com/openshift/releases`
+Confirm the latest RC with the **release workgroup** or the **release owner** immediately before test execution. Use the build they name for every install case and Playwright run in that cycle.
 
 | Spec type | Cluster version to use |
 | --- | --- |
@@ -96,7 +93,7 @@ Execute the Polarion run linked above.
 
 While executing:
 
-- Re-check the candidate channel and write down the RC build before the first install.
+- Confirm the RC build with the release workgroup or the release owner, and write it down before the first install.
 - Use that same build for every install case in the cycle.
 - Mark each Polarion case with the build you actually used.
 - File product defects from the Polarion case. Do not close a failed case as an environment problem until the team has reviewed it.
@@ -171,7 +168,7 @@ Copy this block for each cycle and fill it in as you go.
 ## OCM UI release testing — OCP <version> — <YYYY-MM-DD>
 
 RC build: <raw_id (channel)>
-Confirmed in: install wizard candidate list, releases page
+Confirmed with: release workgroup or release owner
 Environment: staging
 Polarion run: <url>
 Playwright report: <path or link>
