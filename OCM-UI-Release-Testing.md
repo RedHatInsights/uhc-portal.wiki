@@ -80,7 +80,7 @@ flowchart TD
   B2 --> D
   C3 --> D
   D --> E["Review failures with the team"]
-  E --> F["Report product issues to the workgroup channel"]
+  E --> F["Track report and status on the release testing story or epic"]
 ```
 
 ## Step 1 — Manual install and upgrade
@@ -150,15 +150,9 @@ The same tags can be passed to the **E2E Smoke Playwright** GitHub workflow (`wo
 
 Keep a local record of every cycle so a later RC or the next major or minor can be compared with it. Store the Playwright HTML report with that record.
 
-Review every failure with the OCM UI team before calling it a product defect. Environment, quota, credential, and known-flake failures stay in the local record and are not posted as product issues.
+Review every failure with the OCM UI team before calling it a product defect. Environment, quota, credential, and known-flake failures stay in the local record and are not tracked as product defects.
 
-Post product issues to the OCM UI workgroup channel (`#ocm-osd-ui`), with:
-
-- Target release (major or minor) and the exact RC build
-- Cluster type and cloud
-- Manual case or Playwright spec name
-- What the UI did versus what the case expected
-- Link to the Polarion run or the local report
+Track the report and status in the concerned release testing story or epic.
 
 ## Related docs
 
