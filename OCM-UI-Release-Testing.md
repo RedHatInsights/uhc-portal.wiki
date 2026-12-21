@@ -12,14 +12,14 @@ Do not repeat the full cycle for every later RC of the same release. If a newer 
 
 ## Scope
 
-Release testing covers installation and the OCM UI feature set for every managed cluster type that the target release supports:
+Release testing covers installation, upgrades and the OCM UI feature set for every managed cluster type that the target release supports:
 
 | Cluster type | Cloud | What to cover |
 | --- | --- | --- |
-| ROSA Hosted (HCP) | AWS | Install on the target RC, then Day 1 and Day 2 behavior in OCM UI |
-| ROSA Classic | AWS | Install on the target RC, then Day 1 and Day 2 behavior in OCM UI |
-| OSD | AWS | Install on the target RC, then Day 1 and Day 2 behavior in OCM UI |
-| OSD | GCP | Install on the target RC, then Day 1 and Day 2 behavior in OCM UI |
+| ROSA Hosted (HCP) | AWS | Install/upgrade on the target RC, then Day 2 behavior in OCM UI |
+| ROSA Classic | AWS | Install/upgrade on the target RC, then Day 2 behavior in OCM UI |
+| OSD | AWS | Install/upgrade on the target RC, then Day 2 behavior in OCM UI |
+| OSD | GCP | Install/upgrade on the target RC, then Day 2 behavior in OCM UI |
 
 Manual Polarion cases and Playwright specs use the **same selection criteria**:
 
