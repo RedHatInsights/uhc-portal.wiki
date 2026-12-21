@@ -1,18 +1,18 @@
 # OCM UI Release Testing
 
-Release-testing procedure for OpenShift Cluster Manager UI. Use it when a new OpenShift Container Platform (OCP) minor is approaching general availability and OCM UI must be validated against that minor’s release candidate (RC).
+Release-testing procedure for OpenShift Cluster Manager UI. Use it when a new OpenShift Container Platform (OCP) release — a **major** or a **minor** — is approaching general availability and OCM UI must be validated against that release’s release candidate (RC).
 
-The worked example below is **OCP 4.23**. For a later minor, keep the same steps and replace the version numbers, the Polarion test run, and the recorded RC build.
+The worked example below is **OCP 4.23**, a minor release. For a later major or minor, keep the same steps and replace the version numbers, the Polarion test run, and the recorded RC build.
 
 ## When to use
 
-Run this procedure once per target minor, against the **latest RC available when execution starts**.
+Run this procedure once per target release, whether that release is a major or a minor, against the **latest RC available when execution starts**.
 
-Do not repeat the full cycle for every later RC of the same minor. If a newer RC appears after the cycle has started, finish the cycle on the RC you recorded at the start, unless the workgroup asks for a delta run on the newer build.
+Do not repeat the full cycle for every later RC of the same release. If a newer RC appears after the cycle has started, finish the cycle on the RC you recorded at the start, unless the workgroup asks for a delta run on the newer build.
 
 ## Scope
 
-Release testing covers installation and the OCM UI feature set for every managed cluster type that the target minor supports:
+Release testing covers installation and the OCM UI feature set for every managed cluster type that the target release supports:
 
 | Cluster type | Cloud | What to cover |
 | --- | --- | --- |
@@ -24,8 +24,8 @@ Release testing covers installation and the OCM UI feature set for every managed
 Manual Polarion cases and Playwright specs use the **same selection criteria**:
 
 - Same supported cluster types
-- Same version rules (RC for install, previous minor for upgrade)
-- Same OCM UI features that depend on the target minor
+- Same version rules (RC for install, previous supported version for upgrade)
+- Same OCM UI features that depend on the target release
 
 A feature that is in scope for the release is covered either by a Polarion case, a Playwright spec, or both. It is not left uncovered because the other track already ran.
 
@@ -38,8 +38,8 @@ Confirm the latest RC **immediately before** test execution. Check both of these
 
 | Spec type | Cluster version to use |
 | --- | --- |
-| Manual install cases | Latest `<target>` RC from the **candidate** channel. For 4.23, that is the newest `4.23` RC, for example `4.23.0-rc.2`. |
-| Manual upgrade cases | A cluster already on the previous minor (`<target - 1>`), then upgrade toward the target minor. For a 4.23 cycle, start from **4.22**. |
+| Manual install cases | Latest RC of the target release from the **candidate** channel. For 4.23, that is the newest `4.23` RC, for example `4.23.0-rc.2`. For a major such as 5.0, that is the newest `5.0` RC. |
+| Manual upgrade cases | A cluster already on the previous supported version, then upgrade toward the target release. For a minor, that is the previous minor (a 4.23 cycle starts from **4.22**). For a major, that is the latest supported release of the previous major. |
 | Playwright install and Day 1 / Day 2 specs | The same latest `<target>` RC used for the manual install cases |
 
 Record the exact build in the results log before the first cluster is created. Example: `4.23.0-rc.2 (candidate)`.
@@ -54,9 +54,9 @@ The label is built as `<raw_id> (<channel_group>)` for every channel group other
 
 ## Preconditions
 
-1. Read the target minor’s release scope and the OCM UI features that depend on it (new wizard fields, version gates, channel behavior, and cluster-type limits).
+1. Read the target release’s scope and the OCM UI features that depend on it (new wizard fields, version gates, channel behavior, and cluster-type limits). A major and a minor are both in scope.
 2. List the 4.23-dependent OCM UI behaviors and map each one to a Polarion case, a Playwright spec, or both.
-3. Confirm the four cluster types in the scope table are still supported for this minor. Drop a type only when the release no longer supports it, and record that decision.
+3. Confirm the four cluster types in the scope table are still supported for this release. Drop a type only when the release no longer supports it, and record that decision.
 4. Open the Polarion test run for this cycle and confirm the manual cases match the criteria above.
 5. Local Playwright setup is in place: `playwright.env.json`, cloud credentials, and browsers. See the [Playwright README](https://github.com/RedHatInsights/uhc-portal/blob/main/playwright/README.md).
 
@@ -74,7 +74,7 @@ OCM UI Polarion cases live in the OSE project under the `hacinfraocm` component.
 flowchart TD
   A["Preconditions<br/>Scope, features, cluster types, latest RC"] --> B["Step 1 — Manual Polarion"]
   B --> B1["Install specs on latest target RC"]
-  B --> B2["Upgrade specs from previous minor"]
+  B --> B2["Upgrade specs from previous supported version"]
   A --> C["Step 2 — Playwright on the same RC"]
   C --> C1["@smoke"]
   C1 --> C2["@day1"]
@@ -92,7 +92,7 @@ Execute the Polarion run linked above.
 
 **Install cases.** Create ROSA Hosted, ROSA Classic, and OSD clusters on AWS and GCP, using the flavors called for by the cases (public and private, CCS and other supported account types). Install each one from OCM UI on the latest target RC and confirm the install completes and the key OCM UI flows in those cases behave correctly.
 
-**Upgrade cases.** Use clusters that are already on the previous minor (4.22 in a 4.23 cycle). Do not install those clusters on the 4.23 RC and then treat them as upgrade sources.
+**Upgrade cases.** Use clusters that are already on the previous supported version. For this 4.23 cycle, that is **4.22**. For a major release, use the latest supported release of the previous major. Do not install those clusters on the target RC and then treat them as upgrade sources.
 
 While executing:
 
@@ -151,13 +151,13 @@ The same tags can be passed to the **E2E Smoke Playwright** GitHub workflow (`wo
 
 ## Record, review, and report
 
-Keep a local record of every cycle so a later RC or the next minor can be compared with it. Store the Playwright HTML report with that record.
+Keep a local record of every cycle so a later RC or the next major or minor can be compared with it. Store the Playwright HTML report with that record.
 
 Review every failure with the OCM UI team before calling it a product defect. Environment, quota, credential, and known-flake failures stay in the results log and are not posted as product issues.
 
 Post product issues to the OCM UI workgroup channel (`#ocm-osd-ui`), with:
 
-- Target minor and the exact RC build
+- Target release (major or minor) and the exact RC build
 - Cluster type and cloud
 - Manual case or Playwright spec name
 - What the UI did versus what the case expected
@@ -168,7 +168,7 @@ Post product issues to the OCM UI workgroup channel (`#ocm-osd-ui`), with:
 Copy this block for each cycle and fill it in as you go.
 
 ```markdown
-## OCM UI release testing — OCP <minor> — <YYYY-MM-DD>
+## OCM UI release testing — OCP <version> — <YYYY-MM-DD>
 
 RC build: <raw_id (channel)>
 Confirmed in: install wizard candidate list, releases page
@@ -178,7 +178,7 @@ Playwright report: <path or link>
 
 ### Coverage
 
-| Cluster type | Manual install | Manual upgrade | @smoke | @day1 | @day2 | 4.x-dependent features |
+| Cluster type | Manual install | Manual upgrade | @smoke | @day1 | @day2 | Release-dependent features |
 | --- | --- | --- | --- | --- | --- | --- |
 | ROSA Hosted | | | | | | |
 | ROSA Classic | | | | | | |
