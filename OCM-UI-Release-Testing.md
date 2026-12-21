@@ -2,7 +2,7 @@
 
 Release-testing procedure for OpenShift Cluster Manager UI. Use it when a new OpenShift Container Platform (OCP) release — a **major** or a **minor** — is approaching general availability and OCM UI must be validated against that release’s release candidate (RC).
 
-The worked example below is **OCP 4.23**, a minor release. For a later major or minor, keep the same steps and replace the version numbers, the Polarion test run, and the recorded RC build.
+The steps apply to any major or minor. Where a version appears below, **OCP 4.23** is an example only. Use the RC build and Polarion test run for the release you are testing.
 
 ## When to use
 
@@ -35,29 +35,23 @@ Confirm the latest RC with the **release workgroup** or the **release owner** im
 
 | Spec type | Cluster version to use |
 | --- | --- |
-| Manual install cases | Latest RC of the target release from the **candidate** channel. For 4.23, that is the newest `4.23` RC, for example `4.23.0-rc.2`. For a major such as 5.0, that is the newest `5.0` RC. |
-| Manual upgrade cases | A cluster already on the previous supported version, then upgrade toward the target release. For a minor, that is the previous minor (a 4.23 cycle starts from **4.22**). For a major, that is the latest supported release of the previous major. |
+| Manual install cases | Latest RC of the target release from the **candidate** channel. Example: a 4.23 cycle uses the newest `4.23` RC, such as `4.23.0-rc.2`. A major such as 5.0 uses the newest `5.0` RC. |
+| Manual upgrade cases | A cluster already on the previous supported version, then upgrade toward the target release. For a minor, that is the previous minor. Example: a 4.23 cycle starts from **4.22**. For a major, that is the latest supported release of the previous major. |
 | Playwright install and Day 1 / Day 2 specs | The same latest `<target>` RC used for the manual install cases |
 
-Record the exact build before the first cluster is created. Example: `4.23.0-rc.2 (candidate)`.
+Record the exact build before the first cluster is created.
 
-Playwright selects that build through the `VERSION` environment variable. The value must match the wizard option label exactly. Candidate and other non-stable builds include the channel in parentheses:
-
-```text
-4.23.0-rc.2 (candidate)
-```
-
-The label is built as `<raw_id> (<channel_group>)` for every channel group other than stable. Copy it from the wizard rather than inventing a suffix.
+Playwright selects that build through the `VERSION` environment variable. The value must match the wizard option label exactly. The label is `<raw_id> (<channel_group>)` for every channel group other than stable. Example: `4.23.0-rc.2 (candidate)`. Copy the label from the wizard rather than inventing a suffix.
 
 ## Preconditions
 
 1. Read the target release’s scope and the OCM UI features that depend on it (new wizard fields, version gates, channel behavior, and cluster-type limits). A major and a minor are both in scope.
-2. List the 4.23-dependent OCM UI behaviors and map each one to a Polarion case, a Playwright spec, or both.
+2. List the OCM UI behaviors that depend on the target release and map each one to a Polarion case, a Playwright spec, or both. Example: a 4.23 cycle lists the 4.23-dependent behaviors.
 3. Confirm the four cluster types in the scope table are still supported for this release. Drop a type only when the release no longer supports it, and record that decision.
 4. Open the Polarion test run for this cycle and confirm the manual cases match the criteria above.
 5. Local Playwright setup is in place: `playwright.env.json`, cloud credentials, and browsers. See the [Playwright README](https://github.com/RedHatInsights/uhc-portal/blob/main/playwright/README.md).
 
-Current manual test run for the 4.23 cycle:
+Example Polarion test run, from an OCP 4.23 cycle. Open the run for the release you are testing, not this one, unless 4.23 is the release under test:
 
 [OCP 4.23 OCM UI release test run (20261221-0925)](https://polarion.engineering.redhat.com/polarion/#/project/OSE/testrun?id=20261221-0925)
 
@@ -85,11 +79,11 @@ flowchart TD
 
 ## Step 1 — Manual install and upgrade
 
-Execute the Polarion run linked above.
+Execute the Polarion test run for the release under test.
 
 **Install cases.** Create ROSA Hosted, ROSA Classic, and OSD clusters on AWS and GCP, using the flavors called for by the cases (public and private, CCS and other supported account types). Install each one from OCM UI on the latest target RC and confirm the install completes and the key OCM UI flows in those cases behave correctly.
 
-**Upgrade cases.** Use clusters that are already on the previous supported version. For this 4.23 cycle, that is **4.22**. For a major release, use the latest supported release of the previous major. Do not install those clusters on the target RC and then treat them as upgrade sources.
+**Upgrade cases.** Use clusters that are already on the previous supported version. For a minor, start from the previous minor. Example: a 4.23 cycle starts from **4.22**. For a major release, use the latest supported release of the previous major. Do not install those clusters on the target RC and then treat them as upgrade sources.
 
 While executing:
 
@@ -118,23 +112,26 @@ Specs tagged both `@smoke` and `@day1` run in both of the first two passes. That
 From the repository root, against staging:
 
 ```bash
+# Set VERSION to the wizard label for the RC under test.
+# Example for a 4.23 cycle: VERSION='4.23.0-rc.2 (candidate)'
+
 # Confirm which specs will run, and that ROSA Hosted, ROSA Classic, and OSD (AWS and GCP) are present
-VERSION='4.23.0-rc.2 (candidate)' npm run playwright-headless -- --list --grep @smoke
-VERSION='4.23.0-rc.2 (candidate)' npm run playwright-headless -- --list --grep @day1
-VERSION='4.23.0-rc.2 (candidate)' npm run playwright-headless -- --list --grep @day2
+VERSION='<rc-label>' npm run playwright-headless -- --list --grep @smoke
+VERSION='<rc-label>' npm run playwright-headless -- --list --grep @day1
+VERSION='<rc-label>' npm run playwright-headless -- --list --grep @day2
 
 # 1. Smoke
-VERSION='4.23.0-rc.2 (candidate)' npm run playwright-headless -- --grep @smoke
+VERSION='<rc-label>' npm run playwright-headless -- --grep @smoke
 
 # 2. Day 1, then Day 2
-VERSION='4.23.0-rc.2 (candidate)' npm run playwright-headless -- --grep @day1
-VERSION='4.23.0-rc.2 (candidate)' npm run playwright-headless -- --grep @day2
+VERSION='<rc-label>' npm run playwright-headless -- --grep @day1
+VERSION='<rc-label>' npm run playwright-headless -- --grep @day2
 
 # Open the HTML report
 npm run playwright-report
 ```
 
-Replace `4.23.0-rc.2 (candidate)` with the label copied from the wizard for this cycle.
+Replace `<rc-label>` with the label copied from the wizard. For a 4.23 cycle that label might be `4.23.0-rc.2 (candidate)`.
 
 `BASE_URL` in `playwright.env.json` should be staging unless the workgroup names a different environment:
 
@@ -142,7 +139,7 @@ Replace `4.23.0-rc.2 (candidate)` with the label copied from the wizard for this
 https://console.dev.redhat.com/openshift/
 ```
 
-If a 4.23-dependent behavior has no Playwright spec, cover it in the Polarion run and note the gap in the local record. If a spec exists but is not tagged `@smoke`, `@day1`, or `@day2`, include it when it is the automated cover for an in-scope feature, and say so in that record.
+If a behavior that depends on the target release has no Playwright spec, cover it in the Polarion run and note the gap in the local record. Example: in a 4.23 cycle, that is any 4.23-dependent behavior with no spec. If a spec exists but is not tagged `@smoke`, `@day1`, or `@day2`, include it when it is the automated cover for an in-scope feature, and say so in that record.
 
 The same tags can be passed to the **E2E Smoke Playwright** GitHub workflow (`workflow_dispatch`) through `grep_tags` and `ocp_version`. Local execution is enough for this procedure. Keep the report either way.
 
