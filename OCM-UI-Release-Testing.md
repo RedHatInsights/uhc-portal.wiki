@@ -81,7 +81,7 @@ flowchart TD
 
 Execute the Polarion test run for the release under test.
 
-**Install cases.** Create ROSA Hosted, ROSA Classic, and OSD clusters on AWS and GCP, using the flavors called for by the cases (public and private, CCS and other supported account types). Install each one from OCM UI on the latest target RC and confirm the install completes and the key OCM UI flows in those cases behave correctly.
+**Install cases.** Install the supported cluster types for the release from OCM UI on the latest target RC.
 
 **Upgrade cases.** Use clusters that are already on the previous supported version. For a minor, start from the previous minor. Example: a 4.23 cycle starts from **4.22**. For a major release, use the latest supported release of the previous major. Do not install those clusters on the target RC and then treat them as upgrade sources.
 
