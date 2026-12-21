@@ -39,7 +39,7 @@ Confirm the latest RC with the **release workgroup** or the **release owner** im
 | Manual upgrade cases | A cluster already on the previous supported version, then upgrade toward the target release. For a minor, that is the previous minor (a 4.23 cycle starts from **4.22**). For a major, that is the latest supported release of the previous major. |
 | Playwright install and Day 1 / Day 2 specs | The same latest `<target>` RC used for the manual install cases |
 
-Record the exact build in the results log before the first cluster is created. Example: `4.23.0-rc.2 (candidate)`.
+Record the exact build before the first cluster is created. Example: `4.23.0-rc.2 (candidate)`.
 
 Playwright selects that build through the `VERSION` environment variable. The value must match the wizard option label exactly. Candidate and other non-stable builds include the channel in parentheses:
 
@@ -142,7 +142,7 @@ Replace `4.23.0-rc.2 (candidate)` with the label copied from the wizard for this
 https://console.dev.redhat.com/openshift/
 ```
 
-If a 4.23-dependent behavior has no Playwright spec, cover it in the Polarion run and note the gap in the results log. If a spec exists but is not tagged `@smoke`, `@day1`, or `@day2`, include it when it is the automated cover for an in-scope feature, and say so in the log.
+If a 4.23-dependent behavior has no Playwright spec, cover it in the Polarion run and note the gap in the local record. If a spec exists but is not tagged `@smoke`, `@day1`, or `@day2`, include it when it is the automated cover for an in-scope feature, and say so in that record.
 
 The same tags can be passed to the **E2E Smoke Playwright** GitHub workflow (`workflow_dispatch`) through `grep_tags` and `ocp_version`. Local execution is enough for this procedure. Keep the report either way.
 
@@ -150,7 +150,7 @@ The same tags can be passed to the **E2E Smoke Playwright** GitHub workflow (`wo
 
 Keep a local record of every cycle so a later RC or the next major or minor can be compared with it. Store the Playwright HTML report with that record.
 
-Review every failure with the OCM UI team before calling it a product defect. Environment, quota, credential, and known-flake failures stay in the results log and are not posted as product issues.
+Review every failure with the OCM UI team before calling it a product defect. Environment, quota, credential, and known-flake failures stay in the local record and are not posted as product issues.
 
 Post product issues to the OCM UI workgroup channel (`#ocm-osd-ui`), with:
 
@@ -159,40 +159,6 @@ Post product issues to the OCM UI workgroup channel (`#ocm-osd-ui`), with:
 - Manual case or Playwright spec name
 - What the UI did versus what the case expected
 - Link to the Polarion run or the local report
-
-## Results log
-
-Copy this block for each cycle and fill it in as you go.
-
-```markdown
-## OCM UI release testing — OCP <version> — <YYYY-MM-DD>
-
-RC build: <raw_id (channel)>
-Confirmed with: release workgroup or release owner
-Environment: staging
-Polarion run: <url>
-Playwright report: <path or link>
-
-### Coverage
-
-| Cluster type | Manual install | Manual upgrade | @smoke | @day1 | @day2 | Release-dependent features |
-| --- | --- | --- | --- | --- | --- | --- |
-| ROSA Hosted | | | | | | |
-| ROSA Classic | | | | | | |
-| OSD AWS | | | | | | |
-| OSD GCP | | | | | | |
-
-### Failures
-
-| Source | Spec or case | Cluster type | Classification | Bug / note |
-| --- | --- | --- | --- | --- |
-| Polarion or Playwright | | | product / environment / flake | |
-
-### Workgroup report
-
-- Posted: <date and channel>
-- Product issues: <links>
-```
 
 ## Related docs
 
