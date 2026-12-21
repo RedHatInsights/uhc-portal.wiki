@@ -108,8 +108,6 @@ Setup and tag meanings:
 3. `@day1`, then `@day2`, for `@osd`
 4. `@day1`, then `@day2`, for `@rosa-hosted`
 
-`@rosa` is also present on many `@rosa-hosted` specs. The ROSA Classic chunk excludes `@rosa-hosted` so those specs run only in the hosted chunk. Specs tagged both `@smoke` and `@day1` run in smoke and again in the product chunk. That overlap is expected.
-
 From the repository root, against staging. This is the ROSA Classic chunk. Repeat it for `@osd`, then for `@rosa-hosted`. For hosted, drop `--grep-invert`. Add `--list` before `--grep` when you only want to see which specs match.
 
 ```bash
