@@ -127,8 +127,6 @@ Replace `<rc-label>` with the label copied from the wizard. For a 4.23 cycle tha
 https://console.dev.redhat.com/openshift/
 ```
 
-If a behavior that depends on the target release has no Playwright spec, cover it in the Polarion run and note the gap in the local record. Example: in a 4.23 cycle, that is any 4.23-dependent behavior with no spec. If a spec exists but is not tagged `@smoke`, `@day1`, or `@day2`, include it when it is the automated cover for an in-scope feature, and say so in that record.
-
 The same tags can be passed to the **E2E Smoke Playwright** GitHub workflow (`workflow_dispatch`) through `grep_tags` and `ocp_version`. Local execution is enough for this procedure. Keep the report either way.
 
 ## Record, review, and report
