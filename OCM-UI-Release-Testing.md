@@ -108,8 +108,6 @@ Setup and tag meanings:
 3. `@day1`, then `@day2`, for `@osd`
 4. `@day1`, then `@day2`, for `@rosa-hosted`
 
-From the repository root, against staging. This is the ROSA Classic chunk. Repeat it for `@osd`, then for `@rosa-hosted`. For hosted, drop `--grep-invert`. Add `--list` before `--grep` when you only want to see which specs match.
-
 ```bash
 # Example for a 4.23 cycle: VERSION='4.23.0-rc.2 (candidate)'
 VERSION='<rc-label>' npm run playwright-headless -- --grep @smoke
